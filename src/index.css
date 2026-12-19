@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #09090b;
+  --color-surface: #121218;
+  --color-surface-hover: #171720;
+  --color-accent-purple: #a78bfa;
+  --color-accent-purple-deep: #8b5cf6;
+  --color-accent-pink: #f472b6;
+  --color-accent-pink-deep: #ec4899;
+}
+
+@layer base {
+  html {
+    background-color: #09090b;
+    color: #f4f4f5;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #09090b;
+    color: #f4f4f5;
+    overflow-x: clip;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  /* Ensure consistent pointer cursor on desktop interactive controls */
+  a,
+  button,
+  [role="button"],
+  [role="tab"],
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid #a78bfa;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+.gradient-accent {
+  background-image: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+}
+
+.gradient-accent-hover:hover:not(:disabled) {
+  background-image: linear-gradient(135deg, #9d74f8 0%, #f05ca7 100%);
+}
+
+.gradient-text {
+  background-image: linear-gradient(135deg, #c4b5fd 0%, #f472b6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Elegant black-and-white studio treatment preserving natural facial identity */
+.hero-portrait-bw {
+  filter: grayscale(100%) contrast(1.2) brightness(0.88);
+}
+
+/* Seamless edge feathering for mobile background portrait and desktop side portrait */
+.hero-portrait-blend {
+  -webkit-mask-image: radial-gradient(ellipse 62% 72% at 54% 44%, #000 38%, rgba(0, 0, 0, 0.72) 60%, transparent 94%);
+  mask-image: radial-gradient(ellipse 62% 72% at 54% 44%, #000 38%, rgba(0, 0, 0, 0.72) 60%, transparent 94%);
+}
+
+@media (min-width: 768px) {
+  .hero-portrait-blend {
+    -webkit-mask-image: radial-gradient(ellipse 56% 74% at 54% 46%, #000 40%, rgba(0, 0, 0, 0.78) 62%, transparent 95%);
+    mask-image: radial-gradient(ellipse 56% 74% at 54% 46%, #000 40%, rgba(0, 0, 0, 0.78) 62%, transparent 95%);
+  }
+}
+
+/* Subtle natural lighting polish for About section portrait without altering face */
+.about-portrait-tone {
+  filter: contrast(1.06) brightness(0.96) saturate(0.95);
+}
+
+/* Lightweight compositor-only scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalScaleIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-modal-backdrop {
+  animation: modalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-modal-panel {
+  animation: modalScaleIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .animate-modal-backdrop,
+  .animate-modal-panel {
+    animation: none !important;
+  }
+}
