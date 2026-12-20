@@ -51,16 +51,12 @@ export function ContactSection() {
   }, [showResumeModal]);
 
   const handleDownloadClick = () => {
-    if (resumeAvailable) {
-      const link = document.createElement('a');
-      link.href = getApiUrl('/api/resume');
-      link.download = 'Manikandan_V_Resume.pdf';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      return;
-    }
-    setShowResumeModal(true);
+    const link = document.createElement('a');
+    link.href = '/resume/Manikandan_V_Resume.pdf';
+    link.download = 'Manikandan_V_Resume.pdf';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
 
   const handleChange = (
